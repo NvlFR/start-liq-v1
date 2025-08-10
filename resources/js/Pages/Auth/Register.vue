@@ -1,9 +1,5 @@
 <script setup>
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
@@ -25,88 +21,63 @@ const submit = () => {
         <Head title="Register" />
 
         <form @submit.prevent="submit">
-            <div>
-                <InputLabel for="name" value="Name" />
+            <q-input
+                filled
+                v-model="form.name"
+                label="Name"
+                :error="form.errors.name ? true : false"
+                :error-message="form.errors.name"
+                class="q-mb-md"
+            />
+            <q-input
+                filled
+                v-model="form.email"
+                label="Email"
+                :error="form.errors.email ? true : false"
+                :error-message="form.errors.email"
+                class="q-mb-md"
+            />
+            <q-input
+                filled
+                type="password"
+                v-model="form.password"
+                label="Password"
+                :error="form.errors.password ? true : false"
+                :error-message="form.errors.password"
+                class="q-mb-md"
+            />
+            <q-input
+                filled
+                type="password"
+                v-model="form.password_confirmation"
+                label="Confirm Password"
+                class="q-mb-md"
+            />
 
-                <TextInput
-                    id="name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    v-model="form.name"
-                    required
-                    autofocus
-                    autocomplete="name"
-                />
-
-                <InputError class="mt-2" :message="form.errors.name" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel for="email" value="Email" />
-
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autocomplete="username"
-                />
-
-                <InputError class="mt-2" :message="form.errors.email" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
-
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="new-password"
-                />
-
-                <InputError class="mt-2" :message="form.errors.password" />
-            </div>
-
-            <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm Password"
-                />
-
-                <TextInput
-                    id="password_confirmation"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password_confirmation"
-                    required
-                    autocomplete="new-password"
-                />
-
-                <InputError
-                    class="mt-2"
-                    :message="form.errors.password_confirmation"
-                />
-            </div>
-
-            <div class="mt-4 flex items-center justify-end">
+            <div class="flex items-center justify-end q-mt-md q-mb-md">
                 <Link
                     :href="route('login')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    class="text-sm text-grey-7 hover:text-grey-9 rounded-md"
                 >
                     Already registered?
                 </Link>
+            </div>
 
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Register
-                </PrimaryButton>
+            <q-btn label="Register" type="submit" color="primary" class="full-width" :loading="form.processing" :disable="form.processing"/>
+
+            <div class="flex items-center justify-center mt-4">
+                <div class="border-t border-gray-300 flex-grow"></div>
+                <span class="px-2 text-grey-5 text-sm">OR REGISTER WITH</span>
+                <div class="border-t border-gray-300 flex-grow"></div>
+            </div>
+
+            <div class="flex items-center justify-center mt-4 space-x-2">
+                <a :href="route('socialite.redirect', 'github')">
+                    <q-btn fab-mini color="black" icon="code" />
+                </a>
+                <a :href="route('socialite.redirect', 'google')">
+                    <q-btn fab-mini color="red" icon="img:https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" />
+                </a>
             </div>
         </form>
     </GuestLayout>

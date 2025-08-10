@@ -1,10 +1,5 @@
 <script setup>
-import Checkbox from '@/Components/Checkbox.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 defineProps({
@@ -33,68 +28,65 @@ const submit = () => {
     <GuestLayout>
         <Head title="Log in" />
 
-        <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
-            {{ status }}
+        <div v-if="status" class="q-mb-md">
+             <q-banner inline-actions class="text-white bg-positive rounded-borders">
+                {{ status }}
+            </q-banner>
         </div>
 
         <form @submit.prevent="submit">
-            <div>
-                <InputLabel for="email" value="Email" />
+            <q-input
+                filled
+                v-model="form.email"
+                label="Email"
+                lazy-rules
+                :error="form.errors.email ? true : false"
+                :error-message="form.errors.email"
+                class="q-mb-md"
+            />
 
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autofocus
-                    autocomplete="username"
-                />
+            <q-input
+                filled
+                type="password"
+                v-model="form.password"
+                label="Password"
+                lazy-rules
+                :error="form.errors.password ? true : false"
+                :error-message="form.errors.password"
+                class="q-mb-md"
+            />
 
-                <InputError class="mt-2" :message="form.errors.email" />
+            <div class="q-mb-md">
+                <q-checkbox v-model="form.remember" label="Remember me" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
-
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="current-password"
-                />
-
-                <InputError class="mt-2" :message="form.errors.password" />
-            </div>
-
-            <div class="mt-4 block">
-                <label class="flex items-center">
-                    <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="ms-2 text-sm text-gray-600"
-                        >Remember me</span
-                    >
-                </label>
-            </div>
-
-            <div class="mt-4 flex items-center justify-end">
+            <div class="flex items-center justify-end q-mb-md">
                 <Link
                     v-if="canResetPassword"
                     :href="route('password.request')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    class="text-sm text-grey-7 hover:text-grey-9 rounded-md"
                 >
                     Forgot your password?
                 </Link>
-
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Log in
-                </PrimaryButton>
             </div>
+
+            <q-btn label="Log in" type="submit" color="primary" class="full-width" :loading="form.processing" :disable="form.processing"/>
+
+            <div class="flex items-center justify-center mt-4">
+                <div class="border-t border-gray-300 flex-grow"></div>
+                <span class="px-2 text-grey-5 text-sm">OR LOG IN WITH</span>
+                <div class="border-t border-gray-300 flex-grow"></div>
+            </div>
+
+            <div class="flex items-center justify-center mt-4 space-x-2">
+                <a :href="route('socialite.redirect', 'github')">
+                    <q-btn fab-mini color="black" icon="code" />
+                </a>
+                <a :href="route('socialite.redirect', 'google')">
+                    <q-btn fab-mini color="white" icon="img:https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" />
+                </a>
+            </div>
+
         </form>
     </GuestLayout>
 </template>
